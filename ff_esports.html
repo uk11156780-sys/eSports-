@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>FF ESPORTS | Tournament Control Center</title>
+<style>
+:root{--bg:#101010;--panel:#191919;--panel2:#222;--line:#303030;--orange:#ff762b;--orange2:#ff9b50;--text:#f5f5f5;--muted:#aaa;--green:#39c879;--red:#ff5d5d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1280px;margin:auto;padding:22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0 22px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:13px;background:var(--orange);display:grid;place-items:center;color:#151515;font-size:25px;font-weight:1000}
+h1{font-size:22px;letter-spacing:.5px;margin:0}h1 span{color:var(--orange)}.sub{color:var(--muted);font-size:11px;letter-spacing:1.7px}
+.pill{border:1px solid #315c43;color:#7be0a5;background:#13291c;padding:6px 11px;border-radius:30px;font-size:12px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;margin-top:22px}
+nav{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;height:max-content;position:sticky;top:15px}
+.nav-title{color:var(--orange2);font-size:11px;font-weight:800;letter-spacing:1.5px;padding:8px 10px 12px}
+.nav-btn{width:100%;text-align:left;color:#c9c9c9;background:transparent;border:0;border-radius:9px;padding:11px 12px;margin:2px 0}
+.nav-btn:hover,.nav-btn.active{background:#352116;color:#ff9b50}.nav-btn span{display:inline-block;width:25px}
+main{min-width:0}.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:18px}h2{margin:0;font-size:25px}.muted{color:var(--muted)}.small{font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:22px}
+.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px}
+.stat-label{color:var(--muted);font-size:12px}.stat-value{font-size:29px;font-weight:800;margin-top:7px}.stat-icon{color:var(--orange);float:right;font-size:20px}
+.panel{margin-bottom:16px}.panel h3{margin:0 0 14px;font-size:16px}.toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:14px}
+input,select{background:#111;border:1px solid #393939;color:white;border-radius:9px;padding:10px 12px;min-width:0;outline:none}
+input:focus,select:focus{border-color:var(--orange)}.field{display:flex;flex-direction:column;gap:6px;flex:1;min-width:145px}.field label{font-size:12px;color:var(--muted)}
+.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--orange);color:#151515;font-weight:800}
+.btn:hover{background:var(--orange2)}.btn.secondary{background:#303030;color:#eee}.btn.danger{background:#451f1f;color:#ffaaaa}.btn.success{background:#153b28;color:#85e3ad}.btn.sm{padding:7px 10px;font-size:12px}
+table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}td{font-size:13px}.table-wrap{overflow-x:auto}
+.badge{display:inline-block;padding:4px 9px;border-radius:30px;background:#3b2a19;color:#ffbd83;font-size:11px}.badge.green{background:#153b28;color:#85e3ad}.badge.red{background:#451f1f;color:#ffaaaa}
+.empty{padding:25px;text-align:center;color:var(--muted)}.notice{padding:11px 13px;border-radius:9px;background:#2b2118;color:#ffc18e;font-size:12px;margin-top:12px}
+.hidden{display:none!important}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.actions{display:flex;gap:6px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);margin-top:25px;padding:17px 0;color:#777;font-size:11px;display:flex;justify-content:space-between}
+@media(max-width:850px){.layout{grid-template-columns:1fr}nav{position:static;display:flex;overflow:auto;gap:5px;padding:9px}.nav-title{display:none}.nav-btn{white-space:nowrap;width:auto;margin:0}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.app{padding:13px}.pill{display:none}.cards{gap:8px}.stat{padding:13px}.stat-value{font-size:24px}.form-grid{grid-template-columns:1fr}.page-head{align-items:flex-start;flex-direction:column}h2{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">FF</div><div><h1>FF <span>ESPORTS</span></h1><div class="sub">TOURNAMENT CONTROL CENTER</div></div></div>
+ <div class="pill">● FRONTEND DEMO</div>
+</header>
+<div class="layout">
+<nav aria-label="Main navigation">
+ <div class="nav-title">ADMIN NAVIGATION</div>
+ <button class="nav-btn active" data-page="overview"><span>▦</span>Overview</button>
+ <button class="nav-btn" data-page="tournaments"><span>🏆</span>Tournaments</button>
+ <button class="nav-btn" data-page="players"><span>♟</span>Players</button>
+ <button class="nav-btn" data-page="teams"><span>◈</span>Teams</button>
+ <button class="nav-btn" data-page="rooms"><span>🔑</span>Room Details</button>
+ <button class="nav-btn" data-page="results"><span>☷</span>Results</button>
+ <button class="nav-btn" data-page="payments"><span>＄</span>Payments</button>
+ <button class="nav-btn" data-page="withdrawals"><span>⇧</span>Withdrawals</button>
+</nav>
+<main>
+<section id="overview" class="page">
+ <div class="page-head"><div><h2>Dashboard</h2><div class="muted small">Welcome to your tournament control center.</div></div></div>
+ <div class="cards">
+  <div class="stat"><span class="stat-icon">♟</span><div class="stat-label">Total Players</div><div class="stat-value" id="statPlayers">0</div></div>
+  <div class="stat"><span class="stat-icon">🏆</span><div class="stat-label">Tournaments</div><div class="stat-value" id="statTournaments">0</div></div>
+  <div class="stat"><span class="stat-icon">◈</span><div class="stat-label">Teams</div><div class="stat-value" id="statTeams">0</div></div>
+  <div class="stat"><span class="stat-icon">＄</span><div class="stat-label">Pending Payments</div><div class="stat-value" id="statPayments">0</div></div>
+ </div>
+ <div class="panel"><h3>Recent tournaments</h3><div id="recentTournaments"></div></div>
+ <div class="panel"><h3>Quick actions</h3><div class="toolbar">
+  <button class="btn" data-go="tournaments">＋ Create tournament</button><button class="btn secondary" data-go="players">＋ Register player</button><button class="btn secondary" data-go="teams">＋ Add team</button>
+ </div></div>
+</section>
+<section id="tournaments" class="page hidden">
+ <div class="page-head"><div><h2>Tournaments</h2><div class="muted small">Create and manage competitions.</div></div></div>
+ <form id="tournamentForm" class="panel"><h3>Create tournament</h3><div class="form-grid">
+  <div class="field"><label>Tournament name</label><input name="name" required placeholder="e.g. Friday Battle"></div>
+  <div class="field"><label>Game mode</label><select name="mode"><option>Solo</option><option>Duo</option><option selected>Squad</option></select></div>
+  <div class="field"><label>Prize pool (PKR)</label><input name="prize" type="number" min="0" required placeholder="5000"></div>
+  <div class="field"><label>Entry fee (PKR)</label><input name="fee" type="number" min="0" value="0"></div>
+ </div><div style="margin-top:13px"><button class="btn">Create tournament</button></div></form>
+ <div class="panel"><h3>Tournament list</h3><div id="tournamentList"></div></div>
+</section>
+<section id="players" class="page hidden">
+ <div class="page-head"><div><h2>Players</h2><div class="muted small">Register and manage participants.</div></div></div>
+ <form id="playerForm" class="panel"><h3>Player registration</h3><div class="form-grid">
+  <div class="field"><label>Player / in-game name</label><input name="name" required placeholder="Player name"></div>
+  <div class="field"><label>Free Fire UID</label><input name="uid" required placeholder="Game UID"></div>
+  <div class="field"><label>Team name</label><input name="team" placeholder="Optional"></div>
+  <div class="field"><label>Contact (optional)</label><input name="contact" placeholder="Phone or email"></div>
+ </div><div style="margin-top:13px"><button class="btn">Register player</button></div></form>
+ <div class="panel"><h3>Registered players</h3><div id="playerList"></div></div>
+</section>
+<section id="teams" class="page hidden">
+ <div class="page-head"><div><h2>Teams</h2><div class="muted small">Manage team names and captains.</div></div></div>
+ <form id="teamForm" class="panel"><h3>Create team</h3><div class="form-grid">
+  <div class="field"><label>Team name</label><input name="name" required placeholder="Team name"></div>
+  <div class="field"><label>Team captain</label><input name="captain" required placeholder="Captain name"></div>
+ </div><div style="margin-top:13px"><button class="btn">Create team</button></div></form>
+ <div class="panel"><h3>Registered teams</h3><div id="teamList"></div></div>
+</section>
+<section id="rooms" class="page hidden">
+ <div class="page-head"><div><h2>Room Details</h2><div class="muted small">Manage private match room credentials.</div></div></div>
+ <form id="roomForm" class="panel"><h3>Set room information</h3>
+  <div class="field"><label>Tournament</label><select name="tournament" id="roomTournament"></select></div>
+  <div class="form-grid" style="margin-top:12px">
+   <div class="field"><label>Room ID</label><input name="roomId" required placeholder="Enter room ID"></div>
+   <div class="field"><label>Room password</label><input name="password" required placeholder="Enter room password"></div>
+  </div><div style="margin-top:13px"><button class="btn">Save room details</button></div>
+  <div class="notice">Demo storage only. Do not put real room credentials in a shared or public device. A production version should restrict access to verified participants.</div>
+ </form><div class="panel"><h3>Saved rooms</h3><div id="roomList"></div></div>
+</section>
+<section id="results" class="page hidden">
+ <div class="page-head"><div><h2>Results & Leaderboard</h2><div class="muted small">Enter match points and view rankings.</div></div></div>
+ <form id="resultForm" class="panel"><h3>Add result</h3><div class="form-grid">
+  <div class="field"><label>Player / team name</label><input name="name" required placeholder="Name"></div>
+  <div class="field"><label>Points</label><input name="points" type="number" min="0" required placeholder="0"></div>
+ </div><div style="margin-top:13px"><button class="btn">Add result</button></div></form>
+ <div class="panel"><h3>Leaderboard</h3><div id="resultList"></div></div>
+</section>
+<section id="payments" class="page hidden">
+ <div class="page-head"><div><h2>Payments</h2><div class="muted small">Track entry fees and payment status.</div></div></div>
+ <form id="paymentForm" class="panel"><h3>Add payment record</h3><div class="form-grid">
+  <div class="field"><label>Player name</label><input name="player" required placeholder="Player name"></div>
+  <div class="field"><label>Amount (PKR)</label><input name="amount" type="number" min="0" required placeholder="500"></div>
+ </div><div style="margin-top:13px"><button class="btn">Add payment</button></div></form>
+ <div class="panel"><h3>Payment records</h3><div id="paymentList"></div></div>
+</section>
+<section id="withdrawals" class="page hidden">
+ <div class="page-head"><div><h2>Withdrawals</h2><div class="muted small">Review player withdrawal requests.</div></div></div>
+ <form id="withdrawalForm" class="panel"><h3>Add demo request</h3><div class="form-grid">
+  <div class="field"><label>Player name</label><input name="player" required placeholder="Player name"></div>
+  <div class="field"><label>Amount (PKR)</label><input name="amount" type="number" min="1" required placeholder="1000"></div>
+ </div><div style="margin-top:13px"><button class="btn">Add request</button></div></form>
+ <div class="panel"><h3>Withdrawal requests</h3><div id="withdrawalList"></div></div>
+</section>
+<div id="toast" class="notice hidden" role="status"></div>
+</main>
+</div>
+<footer><span>FF ESPORTS · Tournament Control Center</span><span>Black × Orange · Frontend demo</span></footer>
+</div>
+<script>
+const KEY='ff-esports-demo-v1';
+const initial={tournaments:[],players:[],teams:[],rooms:[],results:[],payments:[],withdrawals:[]};
+let db=load();
+function load(){try{return {...initial,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{return {...initial}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function money(n){return Number(n||0).toLocaleString('en-PK')}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.remove('hidden');setTimeout(()=>el.classList.add('hidden'),2600)}
+function empty(msg){return `<div class="empty">${msg}</div>`}
+function table(headers,rows){if(!rows.length)return empty('Nothing here yet. Add your first record above.');return `<div class="table-wrap"><table><thead><tr>${headers.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`}
+function badge(s){let c=s==='Paid'||s==='Approved'||s==='Live'?'green':s==='Rejected'?'red':'';return `<span class="badge ${c}">${esc(s)}</span>`}
+function removeButton(type,id){return `<button class="btn danger sm" data-delete="${type}" data-id="${id}">Delete</button>`}
+function render(){
+ document.getElementById('statPlayers').textContent=db.players.length;
+ document.getElementById('statTournaments').textContent=db.tournaments.length;
+ document.getElementById('statTeams').textContent=db.teams.length;
+ document.getElementById('statPayments').textContent=db.payments.filter(x=>x.status==='Pending').length;
+ document.getElementById('recentTournaments').innerHTML=db.tournaments.length?db.tournaments.slice(-5).reverse().map(t=>`<p><strong>${esc(t.name)}</strong> · ${esc(t.mode)} · PKR ${money(t.prize)} &nbsp; ${badge(t.status)}</p>`).join(''):empty('No tournaments created yet.');
+ document.getElementById('tournamentList').innerHTML=table(['Tournament','Mode','Prize','Entry','Status','Actions'],db.tournaments.map(t=>`<tr><td><strong>${esc(t.name)}</strong></td><td>${esc(t.mode)}</td><td>Rs. ${money(t.prize)}</td><td>Rs. ${money(t.fee)}</td><td>${badge(t.status)}</td><td><div class="actions"><button class="btn success sm" data-status="${t.id}">Set live</button>${removeButton('tournaments',t.id)}</div></td></tr>`));
+ document.getElementById('playerList').innerHTML=table(['Player','UID','Team','Contact','Actions'],db.players.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.uid)}</td><td>${esc(p.team||'—')}</td><td>${esc(p.contact||'—')}</td><td>${removeButton('players',p.id)}</td></tr>`));
+ document.getElementById('teamList').innerHTML=table(['Team','Captain','Actions'],db.teams.map(t=>`<tr><td>${esc(t.name)}</td><td>${esc(t.captain)}</td><td>${removeButton('teams',t.id)}</td></tr>`));
+ const sel=document.getElementById('roomTournament');const old=sel.value;sel.innerHTML=db.tournaments.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');if([...sel.options].some(o=>o.value===old))sel.value=old;
+ document.getElementById('roomList').innerHTML=table(['Tournament','Room ID','Password','Actions'],db.rooms.map(r=>{const t=db.tournaments.find(x=>x.id==r.tournamentId);return `<tr><td>${esc(t?.name||'Deleted tournament')}</td><td>${esc(r.roomId)}</td><td><span class="masked" data-secret="${esc(r.password)}">•••••••• <button class="btn secondary sm" data-reveal>Show</button></span></td><td>${removeButton('rooms',r.id)}</td></tr>`}));
+ const sorted=[...db.results].sort((a,b)=>b.points-a.points);
+ document.getElementById('resultList').innerHTML=table(['Rank','Player / Team','Points','Actions'],sorted.map((r,i)=>`<tr><td>#${i+1}</td><td>${esc(r.name)}</td><td><strong>${money(r.points)}</strong></td><td>${removeButton('results',r.id)}</td></tr>`));
+ document.getElementById('paymentList').innerHTML=table(['Player','Amount','Status','Actions'],db.payments.map(p=>`<tr><td>${esc(p.player)}</td><td>Rs. ${money(p.amount)}</td><td>${badge(p.status)}</td><td><div class="actions"><button class="btn success sm" data-paid="${p.id}">Mark paid</button>${removeButton('payments',p.id)}</div></td></tr>`));
+ document.getElementById('withdrawalList').innerHTML=table(['Player','Amount','Status','Actions'],db.withdrawals.map(w=>`<tr><td>${esc(w.player)}</td><td>Rs. ${money(w.amount)}</td><td>${badge(w.status)}</td><td><div class="actions">${w.status==='Pending'?`<button class="btn success sm" data-approve="${w.id}">Approve</button><button class="btn danger sm" data-reject="${w.id}">Reject</button>`:''}${removeButton('withdrawals',w.id)}</div></td></tr>`));
+}
+function add(form,type,mapper){form.addEventListener('submit',e=>{e.preventDefault();const data=Object.fromEntries(new FormData(form));db[type].push({id:Date.now()+Math.random(),...mapper(data)});form.reset();save();toast('Record saved successfully.')})}
+add(document.getElementById('tournamentForm'),'tournaments',d=>({...d,status:'Upcoming'}));
+add(document.getElementById('playerForm'),'players',d=>d);
+add(document.getElementById('teamForm'),'teams',d=>d);
+add(document.getElementById('roomForm'),'rooms',d=>({tournamentId:d.tournament,roomId:d.roomId,password:d.password}));
+add(document.getElementById('resultForm'),'results',d=>({name:d.name,points:Number(d.points)}));
+add(document.getElementById('paymentForm'),'payments',d=>({...d,status:'Pending'}));
+add(document.getElementById('withdrawalForm'),'withdrawals',d=>({...d,status:'Pending'}));
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==page));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'})}
+document.addEventListener('click',e=>{
+ const del=e.target.closest('[data-delete]');if(del){const type=del.dataset.delete,id=del.dataset.id;db[type]=db[type].filter(x=>String(x.id)!==id);save();toast('Record deleted.');return}
+ const live=e.target.closest('[data-status]');if(live){const t=db.tournaments.find(x=>String(x.id)===live.dataset.status);if(t)t.status='Live';save();toast('Tournament is now live.');return}
+ const paid=e.target.closest('[data-paid]');if(paid){const p=db.payments.find(x=>String(x.id)===paid.dataset.paid);if(p)p.status='Paid';save();return}
+ const approve=e.target.closest('[data-approve]');if(approve){const w=db.withdrawals.find(x=>String(x.id)===approve.dataset.approve);if(w)w.status='Approved';save();return}
+ const reject=e.target.closest('[data-reject]');if(reject){const w=db.withdrawals.find(x=>String(x.id)===reject.dataset.reject);if(w)w.status='Rejected';save();return}
+ const reveal=e.target.closest('[data-reveal]');if(reveal){const span=reveal.closest('.masked');const shown=span.dataset.shown==='1';span.dataset.shown=shown?'0':'1';span.firstChild.textContent=shown?'•••••••• ':' '+span.dataset.secret+' ';reveal.textContent=shown?'Show':'Hide'}
+});
+render();
+</script>
+</body>
+</html>
